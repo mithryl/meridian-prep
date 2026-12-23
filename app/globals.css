@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a1628;
+  --foreground: #e4e4e7;
+  --accent: #0ea5c5;
+  --accent-muted: rgba(14, 165, 197, 0.15);
+  --glass-bg: rgba(8, 15, 30, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-hover: rgba(255, 255, 255, 0.18);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+}
+
+/* Glass card */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: var(--glass-border-hover);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Primary button */
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5c5 0%, #0987a0 100%);
+  border: 1px solid rgba(14, 165, 197, 0.3);
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #12b8d9 0%, #0ea5c5 100%);
+  border-color: rgba(14, 165, 197, 0.5);
+  box-shadow: 0 0 20px rgba(14, 165, 197, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Prose / briefing content */
+.prose-invert h4 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.prose-invert ul {
+  padding-left: 1.25rem;
+}
+
+.prose-invert li::marker {
+  color: #52525b;
+}
+
+/* Accent line — used on section headers */
+.accent-line {
+  width: 2px;
+  background: linear-gradient(180deg, var(--accent) 0%, transparent 100%);
+}
