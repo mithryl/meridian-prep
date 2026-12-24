@@ -1,10 +1,10 @@
 # Meridian
 
-Turn company research into an interview briefing. Open the fictional sample immediately, or run the optional research service on your own machine.
+Meridian turns company research into an interview brief. Explore a sample brief or enable live research to find recent developments and prepare questions for a specific role.
 
 **Next.js · React · TypeScript**
 
-![Meridian displaying a sample interview brief for a fictional bicycle repair business](assets/preview.png)
+![Meridian interview brief for Northwind Cycle Works](assets/preview.png)
 
 ## Run locally
 
@@ -19,27 +19,33 @@ Open [the local app](http://127.0.0.1:3000). Run `npm test` for the checks and `
 
 ## Sample mode
 
-Choose **View sample briefing**. Explore the sections, copy the brief or download it as Markdown. The [sample](lib/sample.ts) is bundled with the app. No account or API key is required. The research endpoint declines requests by default.
+Choose **View sample briefing** to prepare for a product manager interview at Northwind Cycle Works. Six repair shops have introduced online booking. How would you measure whether reminders reduce missed appointments?
+
+The [sample brief](lib/sample.ts) walks through an answer and suggests follow-up questions. Choose **Copy** to paste the brief into your notes or **Download** to save it as Markdown. The sample works without an API key.
 
 ## Optional live mode
 
-Use a private, trusted environment. Live generation and web search can incur Anthropic charges. Submitted text goes to the provider and search queries can leave the application. Leave out personal, confidential and customer information. Check generated claims against the sources before using them.
+Meridian uses the Anthropic API and web search to research a company. The [research prompt](lib/prompts.ts) asks for source links and separates reported facts from inferences. Check the sources before using the brief.
 
-Set these variables in the server process using your local secret manager, then restart the app.
+**Live requests can incur charges.** Anthropic receives the company name and any role, contact, background or résumé details you include. Web search can send queries to external services.
+
+To enable research, set the first four variables in the server environment and restart the app.
 
 | Variable | Purpose |
 | --- | --- |
-| `MERIDIAN_LIVE` | Set to `1` to opt in to paid requests. |
-| `ANTHROPIC_API_KEY` | Your own server-side API credential. |
-| `MERIDIAN_ACCESS_CODE` | A private access code for the research form. |
+| `MERIDIAN_LIVE` | Set to `1` to enable live requests. |
+| `ANTHROPIC_API_KEY` | Authenticates requests to Anthropic. |
+| `MERIDIAN_ACCESS_CODE` | Authorizes the first research request. |
 | `MERIDIAN_ACCESS_SECRET` | A separate random secret for signing access cookies. |
 | `MERIDIAN_ORIGIN` | Optional exact origin for a trusted reverse proxy, without a trailing slash. |
 
-All four required settings must be present. Never commit values or expose them in browser configuration. The app binds to loopback by default. Keep it local unless you have reviewed authentication, transport security, shared rate limits and spending controls for your deployment. Limits in this example are per process. The [route](app/api/research/route.ts) streams responses to the browser. Tests exercise the local sample and opt-in checks without calling a paid service.
+Keep credentials on the server. The app listens on the loopback interface by default. The [research endpoint](app/api/research/route.ts) streams results and limits requests per process. Before hosting for multiple users, review authentication, HTTPS, shared rate limits and spending controls.
 
-## Contributing
+The tests cover sample mode and the conditions for enabling research. They do not call Anthropic.
 
-Please include reproducible steps and the browser version in issue reports. Use fictional examples and leave out contact details, credentials, private logs and local file paths.
+## Reporting an issue
+
+Include whether you used the sample or live research and whether the problem occurred during generation, display or export. Use the built-in sample to reproduce display issues.
 
 ## License
 
